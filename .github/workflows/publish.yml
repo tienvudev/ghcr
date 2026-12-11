@@ -1,0 +1,42 @@
+name: Publish dotnet-node-python
+
+on:
+  push:
+    branches: [dotnet-node-python]
+    paths:
+      - .devcontainer/**
+      - .github/workflows/publish.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: dotnet-node-python
+  # Keep in sync with .devcontainer/devcontainer.json
+  VERSION_TAG: dotnet11.0.101-node26.15.0-py3.15.3
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lowercase image path
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${IMAGE_NAME}" >> "$GITHUB_ENV"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Builds with the devcontainer CLI so feature metadata (env, user, etc.)
+      # is baked into the image label and picked up by consumers.
+      - uses: devcontainers/ci@v0.3
+        with:
+          imageName: ${{ env.IMAGE }}
+          imageTag: latest,${{ env.VERSION_TAG }},sha-${{ github.sha }}
+          cacheFrom: ${{ env.IMAGE }}:latest
+          push: always

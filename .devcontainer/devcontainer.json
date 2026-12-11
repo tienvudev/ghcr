@@ -1,0 +1,17 @@
+{
+  "name": "dotnet-node-python",
+  "image": "mcr.microsoft.com/dotnet/sdk:11.0.101-resolute@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2.7.2": {
+      "installZsh": false,
+      "upgradePackages": false
+    },
+    "ghcr.io/devcontainers/features/node:2.1.2": {
+      "version": "26.15.0"
+    },
+    "ghcr.io/devcontainers/features/python:1.8.2": {
+      "version": "3.15.3",
+      "installTools": false
+    }
+  }
+}
