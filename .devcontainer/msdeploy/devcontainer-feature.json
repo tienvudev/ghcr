@@ -1,0 +1,10 @@
+{
+  "id": "msdeploy",
+  "version": "0.1.0",
+  "name": "msdeploy (Web Deploy via Mono)",
+  "description": "Installs Mono and a simple msdeploy deploy command with bash completion. Web Deploy itself is downloaded in the user's container after build (its license only allows redistributing the MSI as a whole). Authentication (NTLM or Basic) goes through a local proxy because Mono's NTLM client is broken; the password is never passed on a command line.",
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/python"
+  ],
+  "postCreateCommand": "/opt/msdeploy/fetch-webdeploy.sh"
+}

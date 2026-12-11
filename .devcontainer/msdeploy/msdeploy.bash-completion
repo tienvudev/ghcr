@@ -1,0 +1,26 @@
+# bash completion for the msdeploy deploy wrapper
+_msdeploy() {
+  local cur prev
+  _init_completion -n = || return
+
+  # After "--", arguments go to msdeploy.exe unchanged: complete files.
+  local i
+  for ((i = 1; i < cword; i++)); do
+    [[ ${words[i]} == -- ]] && { _filedir; return; }
+  done
+
+  case $prev in
+    --password-file) _filedir; return ;;
+    --auth) COMPREPLY=($(compgen -W "ntlm basic" -- "$cur")); return ;;
+    -s|--server|-t|--site|-u|--user) return ;;
+  esac
+
+  if [[ $cur == -* ]]; then
+    COMPREPLY=($(compgen -W "--server --site --user --password-file --auth
+      --dry-run --keep-extra --no-app-offline --allow-untrusted --verbose
+      --help --" -- "$cur"))
+    return
+  fi
+  _filedir -d
+}
+complete -F _msdeploy msdeploy
