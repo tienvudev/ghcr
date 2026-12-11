@@ -1,5 +1,4 @@
 {
-  "name": "dotnet-node-python",
   "image": "mcr.microsoft.com/dotnet/sdk:11.0.101-resolute@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2.7.2": {
@@ -20,8 +19,7 @@
         "-dbaeumer.vscode-eslint",
         "-ms-python.python",
         "-ms-python.vscode-pylance",
-        "-ms-python.autopep8",
-        "ms-dotnettools.csdevkit"
+        "-ms-python.autopep8"
       ]
     }
   },
